@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>零点来信 · 一封寄往 2027 的信</title>
+<meta name="description" content="2027 年 1 月 1 日 00:00，这封信会自己拆开。在那之前，四片走散的墨迹藏在书桌的四个角落——找齐它们，对出口令，信后还有一页只留给你的礼物。">
+<meta name="theme-color" content="#070a16">
+<meta property="og:title" content="零点来信 · 一封寄往 2027 的信">
+<meta property="og:description" content="12 天后，零点。这里有一封要自己拆开的信，和四片藏在书桌角落的墨迹。">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%239b222f'/%3E%3Ccircle cx='32' cy='32' r='24' fill='none' stroke='%23f4d6a0' stroke-opacity='.6' stroke-width='1.6'/%3E%3Ctext x='32' y='33' text-anchor='middle' dominant-baseline='central' font-family='KaiTi,STKaiti,serif' font-weight='700' font-size='34' fill='%23ffe9c4'%3E零%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/desk.css">
+<link rel="stylesheet" href="css/scenes.css">
+<link rel="stylesheet" href="css/letter.css">
+</head>
+<body data-scene="desk">
+<canvas id="atmo" aria-hidden="true"></canvas>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="零点来信 · 回到书桌">
+    <svg class="brand-seal" viewBox="0 0 64 64" aria-hidden="true">
+      <circle cx="32" cy="32" r="29.5" fill="#8e1f2c"/>
+      <circle cx="32" cy="32" r="29.5" fill="none" stroke="#5d0f19" stroke-width="1.6"/>
+      <circle cx="32" cy="32" r="23.5" fill="none" stroke="rgba(255,224,180,.55)" stroke-width="1.3"/>
+      <text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="KaiTi,STKaiti,Kaiti SC,serif" font-weight="700" font-size="33" fill="#ffe5c2">零</text>
+    </svg>
+    <span class="brand-cn">零点来信</span>
+    <span class="brand-en">LETTER FOR ZERO HOUR</span>
+  </a>
+  <div class="top-right">
+    <div class="progress" id="progress" role="status" aria-label="墨迹进度：0 / 4" title="四片走散的墨迹">
+      <span class="prog-label">墨迹</span>
+      <i class="prog-dot" data-i="0"></i>
+      <i class="prog-dot" data-i="1"></i>
+      <i class="prog-dot" data-i="2"></i>
+      <i class="prog-dot" data-i="3"></i>
+      <span class="prog-count" id="progCount">0 / 4</span>
+    </div>
+    <button class="sound-btn" id="soundBtn" type="button" aria-label="声音" aria-pressed="true" title="声音：开">
+      <svg class="icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5v5h3.4L12 18V6L7.4 9.5H4z"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6"/><path d="M18.2 6.6a7.8 7.8 0 0 1 0 10.8"/>
+      </svg>
+      <svg class="icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 9.5v5h3.4L12 18V6L7.4 9.5H4z"/><path d="M16 9.5l5 5"/><path d="M21 9.5l-5 5"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<main id="stage" tabindex="-1"></main>
+
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-hidden="true"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div id="srLive" class="sr-only" aria-live="polite" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap"></div>
+
+<noscript>
+  <div style="position:relative;z-index:5;padding:120px 24px;text-align:center;color:#f8dfae;font-size:18px;line-height:2">
+    这封信要用 JavaScript 才能拆开。<br>请启用它，再回来看看。
+  </div>
+</noscript>
+
+<script src="js/sealed.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
